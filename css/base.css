@@ -1,0 +1,59 @@
+/* ============================================================
+   base.css —— 全局变量、重置、页面骨架
+   换主题只需要改这里的变量
+   ============================================================ */
+:root{
+  --bg:#f6f7f9;      --panel:#ffffff;   --text:#1f2328;   --muted:#6b7280;
+  --border:#e2e5e9;  --accent:#4f46e5;  --accent-soft:#eef2ff;
+  --ok:#16a34a;      --err:#dc2626;
+  --radius:12px;     --radius-sm:8px;
+  --shadow:0 6px 20px rgba(0,0,0,.06);
+  --maxw:860px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181d;     --panel:#1e2128;   --text:#e8eaed;   --muted:#9aa1ac;
+    --border:#2e323a; --accent:#818cf8;  --accent-soft:#272b3d;
+    --ok:#4ade80;     --err:#f87171;
+    --shadow:0 6px 20px rgba(0,0,0,.35);
+  }
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+html, body{ height:100% }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+a{ color:var(--accent) }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 16px }
+
+/* 顶栏 */
+.topbar{ position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--border) }
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; height:56px }
+.brand{ font-weight:600; text-decoration:none; color:inherit; font-size:16px }
+.badge{ font-size:12px; color:var(--muted); border:1px solid var(--border); padding:2px 9px; border-radius:999px }
+@media (max-width:560px){ .badge{ display:none } }
+
+main{
+  flex:1 0 auto;
+  padding-bottom:32px;
+}
+
+footer.site-footer{
+  flex-shrink:0;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  padding:24px 16px 32px;
+  border-top:1px solid var(--border);
+}

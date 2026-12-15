@@ -1,0 +1,111 @@
+/* ============================================================
+   components.css —— 全站通用组件
+   工具专属样式请放到各自 tools/<id>/style.css
+   ============================================================ */
+
+/* ---------- 首页 ---------- */
+.hero{ padding:32px 0 22px }
+.hero h1{ font-size:26px; margin:0 0 6px }
+.hero p{ margin:0; color:var(--muted); font-size:14px }
+
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px }
+.card{
+  display:block; padding:18px; border:1px solid var(--border); border-radius:var(--radius);
+  background:var(--panel); text-decoration:none; color:inherit;
+  transition:transform .15s, border-color .15s, box-shadow .15s;
+}
+.card:hover{ transform:translateY(-2px); border-color:var(--accent); box-shadow:var(--shadow) }
+.card .ico{
+  width:40px; height:40px; border-radius:10px; background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; margin-bottom:12px;
+}
+.card h3{ margin:0 0 6px; font-size:16px }
+.card p{ margin:0; font-size:13px; color:var(--muted); line-height:1.6 }
+
+/* ---------- 工具页头部 ---------- */
+.tool-head{ padding:22px 0 16px }
+.back{ font-size:13px; color:var(--muted); text-decoration:none }
+.back:hover{ color:var(--accent) }
+.tool-head h2{ margin:10px 0 4px; font-size:22px }
+.tool-head .sub{ margin:0; color:var(--muted); font-size:14px }
+
+/* ---------- 面板 ---------- */
+.panel{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px }
+
+/* ---------- 表单 ---------- */
+.field{ display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:center; margin-bottom:14px }
+.field > label{ font-size:14px; color:var(--muted) }
+@media (max-width:560px){ .field{ grid-template-columns:1fr; gap:6px } }
+
+select{
+  font:inherit; font-size:14px; padding:7px 10px; border-radius:var(--radius-sm);
+  border:1px solid var(--border); background:var(--panel); color:var(--text); max-width:100%;
+}
+input[type=file]{ font-size:13px; color:var(--text); max-width:100% }
+input[type=file]::file-selector-button{
+  font:inherit; font-size:13px; margin-right:10px; padding:6px 12px; cursor:pointer;
+  border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text);
+}
+
+/* ---------- 按钮 ---------- */
+.actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:18px 0 14px }
+button{
+  font:inherit; font-size:14px; padding:9px 18px; border-radius:var(--radius-sm); cursor:pointer;
+  border:1px solid var(--border); background:var(--panel); color:var(--text);
+  transition:opacity .15s, border-color .15s;
+}
+button:hover:not(:disabled){ border-color:var(--accent) }
+button.primary{ background:var(--accent); border-color:var(--accent); color:#fff }
+button.primary:hover:not(:disabled){ opacity:.9 }
+button:disabled{ opacity:.45; cursor:not-allowed }
+
+.dl-link{
+  display:inline-block; font-size:14px; padding:9px 18px; border-radius:var(--radius-sm);
+  border:1px solid var(--accent); color:var(--accent); text-decoration:none;
+}
+.dl-link:hover{ background:var(--accent-soft) }
+
+/* ---------- 进度条 ---------- */
+progress{ width:100%; height:8px; border:none; border-radius:999px; overflow:hidden; background:var(--border); display:block }
+progress::-webkit-progress-bar{ background:var(--border); border-radius:999px }
+progress::-webkit-progress-value{ background:var(--accent); border-radius:999px }
+progress::-moz-progress-bar{ background:var(--accent); border-radius:999px }
+
+/* ---------- 日志 ---------- */
+.log{ font-size:13px; color:var(--muted); min-height:22px; margin-top:10px; word-break:break-all }
+.log.ok{ color:var(--ok) }
+.log.err{ color:var(--err) }
+
+/* ---------- 批量处理列表 ---------- */
+.batch-list{
+  margin:12px 0;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--panel);
+  overflow:hidden;
+}
+.batch-list:empty{ display:none }
+
+.batch-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.batch-item:last-child{ border-bottom:none }
+.batch-item .name{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.batch-item .size{ color:var(--muted); font-size:12px; flex-shrink:0 }
+.batch-item .status{ font-size:12px; flex-shrink:0; min-width:64px; text-align:right }
+.batch-item .status.ok{ color:var(--ok) }
+.batch-item .status.err{ color:var(--err) }
+.batch-item .status.working{ color:var(--accent) }
+.batch-item .status.wait{ color:var(--muted) }
+.batch-item .dl{ font-size:12px; flex-shrink:0 }
